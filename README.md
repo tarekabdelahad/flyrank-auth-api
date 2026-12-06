@@ -13,6 +13,7 @@ This project implements user registration, login, logout, and protected endpoint
 - JWT verification through Supabase
 - Public endpoint accessible without authentication
 - Interactive API documentation with Swagger UI
+- Automated API tests using pytest
 
 ## Tech Stack
 
@@ -22,6 +23,7 @@ This project implements user registration, login, logout, and protected endpoint
 - Uvicorn
 - Pydantic
 - python-dotenv
+- pytest
 
 ## Project Structure
 
@@ -29,8 +31,13 @@ This project implements user registration, login, logout, and protected endpoint
 flyrank-auth-api/
 ├── main.py
 ├── requirements.txt
+├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+├── screenshots/
+│   └── swagger-docs.png
+└── tests/
+    └── test_main.py
 ```
 
 ## Setup and Installation
@@ -86,14 +93,38 @@ The API will be available at:
 
 | Method | Endpoint | Description | Authentication |
 |---|---|---|---|
-| POST | `/auth/signup` | Register a new user | No |
-| POST | `/auth/login` | Authenticate a user | No |
-| POST | `/auth/logout` | Log out a user | Yes |
-| GET | `/protected/profile` | Get authenticated user profile |
+| POST | `/auth/signup` | Register a new user | Public |
+| POST | `/auth/login` | Log in and receive tokens | Public |
+| POST | `/auth/logout` | Log out the user | Bearer token |
+| GET | `/protected/profile` | Get authenticated user profile | Bearer token |
+| GET | `/public/info` | Get public API information | Public |
+| GET | `/` | API health check | Public |
+
+## API Documentation
+
+Interactive Swagger documentation is available at:
+
+`http://127.0.0.1:8000/docs`
+
+![Swagger API Documentation](screenshots/swagger-docs.png)
 
 ## Running Tests
 
-Install dependencies:
+Run the automated test suite using:
 
 ```bash
-pip install -r requirements.txt
+python -m pytest -v
+```
+
+The test suite currently covers:
+
+- Home endpoint
+- Public information endpoint
+- Protected profile endpoint
+
+
+
+
+**Tarek Abdelahad**
+
+GitHub: [tarekabdelahad](https://github.com/tarekabdelahad)
