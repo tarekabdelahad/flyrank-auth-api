@@ -90,3 +90,10 @@ The API will be available at:
 | POST | `/auth/login` | Authenticate a user | No |
 | POST | `/auth/logout` | Log out a user | Yes |
 | GET | `/protected/profile` | Get authenticated user profile |
+
+## Running Tests
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
